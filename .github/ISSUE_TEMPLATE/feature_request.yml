@@ -1,0 +1,15 @@
+name: Feature request
+description: Foreslå en forbedring
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: Problem eller use case
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Ønsket løsning
+    validations:
+      required: true

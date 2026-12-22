@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Look up country, city, ASN, and network details for an IPv4 address.">
+    <title>IP Lookup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="shell">
+        <nav class="nav" aria-label="Primary navigation">
+            <a class="brand" href="/" aria-label="IP Lookup home">IP Lookup</a>
+            <div class="nav-links">
+                <a class="source-link" href="/docs">Docs</a>
+                <a class="source-link" href="https://github.com/TheGuiltyOne/IP-API">GitHub</a>
+                <button id="themeButton" class="theme-button" type="button" aria-label="Switch theme">Dark</button>
+            </div>
+        </nav>
+
+        <main>
+            <section class="intro" aria-labelledby="page-title">
+                <p class="kicker">IP address information</p>
+                <h1 id="page-title">Where in the world is an address?</h1>
+                <p class="intro-copy">Local city, country, network, and ASN lookup.</p>
+            </section>
+
+            <section class="lookup" aria-label="IP address lookup">
+                <form id="lookupForm" class="lookup-form">
+                    <label for="ipInput">IPv4 address</label>
+                    <div class="controls">
+                        <input id="ipInput" name="ip" type="text" inputmode="decimal"
+                               placeholder="8.8.8.8" autocomplete="off" spellcheck="false">
+                        <button id="lookupButton" type="submit">Search</button>
+                    </div>
+                </form>
+                <div class="quick-actions">
+                    <button id="myIpButton" type="button" class="text-button">Use my IP</button>
+                    <button id="exampleButton" type="button" class="text-button">Try 8.8.8.8</button>
+                </div>
+            </section>
+
+            <section id="result" class="result" aria-live="polite"></section>
+            <noscript>This page requires JavaScript for lookups.</noscript>
+        </main>
+
+        <footer>
+            <span>Location data from DB-IP.</span>
+            <a href="https://db-ip.com" rel="noreferrer">DB-IP</a>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

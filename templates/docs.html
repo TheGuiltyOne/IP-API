@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documentation - IP Lookup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="shell docs-shell">
+        <nav class="nav" aria-label="Primary navigation">
+            <a class="brand" href="/">IP Lookup</a>
+            <div class="nav-links">
+                <a class="source-link" href="/docs">Docs</a>
+                <a class="source-link" href="https://github.com/TheGuiltyOne/IP-API">GitHub</a>
+                <button id="docsThemeButton" class="theme-button" type="button">Dark</button>
+            </div>
+        </nav>
+
+        <main class="docs-main">
+            <header class="docs-header">
+                <p class="kicker">Documentation</p>
+                <h1>Using IP Lookup</h1>
+                <p>Run the app locally or call the JSON endpoints directly.</p>
+            </header>
+
+            <nav class="docs-toc" aria-label="Documentation sections">
+                <a href="#local">Local setup</a>
+                <a href="#docker">Docker</a>
+                <a href="#api">API</a>
+                <a href="#privacy">Privacy</a>
+            </nav>
+
+            <section id="local">
+                <h2>Local setup</h2>
+                <pre><code>python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app.py</code></pre>
+                <p>Place <code>dbip-city-lite.mmdb</code> and <code>dbip-asn-lite.mmdb</code> in the project root, then open <code>http://localhost:8000</code>.</p>
+            </section>
+
+            <section id="docker">
+                <h2>Docker</h2>
+                <pre><code>docker build -t ip-lookup .
+docker run --rm -p 8000:8000 ip-lookup</code></pre>
+            </section>
+
+            <section id="api">
+                <h2>API</h2>
+                <h3>Lookup</h3>
+                <pre><code>GET /api/lookup?ip=8.8.8.8</code></pre>
+                <pre><code>{
+  "ip": "8.8.8.8",
+  "country": "United States",
+  "city": "Mountain View",
+  "latitude": 37.422,
+  "longitude": -122.085,
+  "asn": 15169,
+  "asn_org": "Google LLC",
+  "network": "8.8.8.0/24"
+}</code></pre>
+
+                <h3>Health</h3>
+                <pre><code>GET /api/health</code></pre>
+
+                <h3>Server-visible client address</h3>
+                <pre><code>GET /api/my-ip</code></pre>
+            </section>
+
+            <section id="privacy">
+                <h2>Privacy</h2>
+                <p>The public-IP control uses ipify. If that request fails, the app can fall back to the server-visible client address. Hosting or proxy configuration may affect the fallback address.</p>
+            </section>
+        </main>
+
+        <footer>
+            <span>IP Lookup documentation</span>
+            <a href="/">Back to app</a>
+        </footer>
+    </div>
+
+    <script>
+        const button = document.getElementById('docsThemeButton');
+        const applyTheme = (theme) => {
+            document.documentElement.dataset.theme = theme;
+            button.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        };
+        applyTheme(localStorage.getItem('ip-lookup-theme') || 'light');
+        button.addEventListener('click', () => {
+            const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('ip-lookup-theme', theme);
+            applyTheme(theme);
+        });
+    </script>
+</body>
+</html>

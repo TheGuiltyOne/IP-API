@@ -1,0 +1,21 @@
+name: Bug report
+description: Rapportér en fejl
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: Beskrivelse
+      description: Hvad gik galt, og hvad forventede du?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduktion
+      description: Trin, URL’er eller payload.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Logs og miljø
+      description: OS, Python-version og relevante logs. Fjern secrets.
