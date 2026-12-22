@@ -90,8 +90,7 @@ The "Use my IP" button tries to determine the browser's public address through i
 
 ## Data
 
-City and ASN values are read from the local DB-IP Lite databases. Database files are ignored by Git. Check DB-IP's license before redistributing database files.
-
+City and ASN values are read from the local DB-IP Lite databases. 
 ## License
 
 MIT
